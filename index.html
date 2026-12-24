@@ -36,27 +36,13 @@
     }
     button { font: inherit; }
     button:focus-visible { outline: 3px solid #e85d37; outline-offset: 4px; }
-    .page { width: min(100% - 32px, 1050px); margin: 0 auto; padding: 26px 0 34px; }
-    .masthead, .footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .masthead { padding-bottom: 24px; border-bottom: 1px solid #c8c8bc; }
-    .wordmark { font-weight: 700; font-size: 15px; letter-spacing: -.05em; }
-    .wordmark span { color: var(--orange); }
-    .edition, .eyebrow, .footer, .section-label {
-      font: 500 9px/1.4 var(--mono);
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-    .edition { color: #77776d; text-align: right; }
-    .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 30px; }
-    .intro { max-width: 460px; }
-    .eyebrow { color: #a0523d; display: flex; align-items: center; gap: 9px; }
-    .eyebrow::before { content: ""; width: 23px; height: 2px; background: var(--orange); }
-    h1 { font-size: clamp(42px, 9vw, 74px); line-height: .96; letter-spacing: -.075em; margin: 17px 0 14px; font-weight: 600; }
-    h1 em { font-family: "Caveat", cursive; color: #b94f34; font-size: 1.12em; font-weight: 700; letter-spacing: -.035em; }
-    .intro p { max-width: 310px; color: #77776e; font-size: 13px; line-height: 1.65; margin: 0; }
-    .player-wrap { width: 100%; max-width: 510px; margin: 0 auto; }
+    .page { min-height: 100vh; min-height: 100dvh; display: flex; justify-content: center; align-items: center; }
+    .player-wrap { width: min(100%, 560px); }
     .player {
-      position: relative; padding: 17px 17px 15px; border-radius: 12px 12px 18px 18px;
+      position: relative; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: min(100vh, 850px); min-height: min(100dvh, 850px);
+      padding: max(22px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+      border-radius: 12px 12px 18px 18px;
       border: 1px solid #8e908a;
       background: repeating-linear-gradient(0deg, #ffffff14 0 1px, #00000008 2px 3px), linear-gradient(110deg, #b8bab6 0%, #e1e2dd 21%, #b8bbb7 46%, #dedfda 74%, #aeb1ac 100%);
       box-shadow: inset 0 2px 1px #fff9, inset 3px 0 5px #fff6, inset -3px -4px 5px #7775, 0 3px 0 #858783, 0 9px 0 #aaa9a1, 0 20px 30px #4e4b3b40;
@@ -135,31 +121,9 @@
     .switch-track { display: block; width: 53px; height: 20px; padding: 2px; border-radius: 10px; background: #555b55; box-shadow: inset 0 2px 3px #222a, 0 1px #fff9; }
     .switch-knob { display: block; width: 25px; height: 16px; border-radius: 8px; background: repeating-linear-gradient(90deg, #a4a8a0 0 1px, #d6d9d2 2px 3px); box-shadow: 0 1px 3px #222b; transition: transform .2s ease; }
     .dir-button[data-side="B"] .switch-knob { transform: translateX(24px); }
-    .notice { min-height: 18px; margin: 16px 3px 0; font: 400 10px/1.5 var(--mono); color: #8b4b3a; }
-    .details { border-top: 1px solid #c8c8bc; padding-top: 18px; }
-    .details-head { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; }
-    .section-label { color: #76766d; }
-    .track-count { font: 400 10px var(--mono); color: #99998e; }
-    .track-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
-    .track-list li { border-bottom: 1px solid #d5d5cb; min-width: 0; }
-    .track-list button { width: 100%; padding: 11px 0; border: 0; text-align: left; background: transparent; color: #77786f; cursor: pointer; display: flex; gap: 9px; align-items: center; font-size: 11px; }
-    .track-list button[aria-current="true"] { color: #b54d33; font-weight: 700; }
-    .track-number { font: 400 9px var(--mono); color: #a09f93; }
-    .track-list button[aria-current="true"] .track-number { color: #b54d33; }
-    .footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #c8c8bc; color: #929287; }
-    .footer span:last-child { text-align: right; }
-    @media (min-width: 760px) {
-      .page { padding-top: 35px; }
-      .layout { grid-template-columns: minmax(210px, .75fr) minmax(380px, 1.25fr); gap: 40px 65px; align-items: center; padding-top: 65px; }
-      .intro { align-self: start; padding-top: 25px; }
-      .player-wrap { grid-column: 2; grid-row: 1 / span 2; }
-      .details { grid-column: 1; align-self: start; }
-      .handwriting { font-size: 23px; }
-      .footer { margin-top: 70px; }
-    }
+    .notice { margin: 10px 3px 0; font: 400 10px/1.5 var(--mono); color: #713e30; }
+    .notice:empty { display: none; }
     @media (max-width: 360px) {
-      .page { width: min(100% - 22px, 1050px); }
-      .player { padding: 15px 12px 14px; }
       .window { padding: 9px; }
       .handwriting { font-size: 15px; }
     }
@@ -168,17 +132,6 @@
 </head>
 <body>
   <main class="page">
-    <header class="masthead">
-      <div class="wordmark">THE GOOD <span>●</span> STUFF</div>
-      <div class="edition">A little something for you<br>VOL. 01 / 15 TRACKS</div>
-    </header>
-    <div class="layout">
-      <section class="intro">
-        <div class="eyebrow">A mixtape, just for you</div>
-        <h1>Press play.<br>Get <em>unstuck.</em></h1>
-        <p>A little collection of songs for the in-between moments. Put your headphones on, turn it up, and stay awhile.</p>
-      </section>
-
       <section class="player-wrap" aria-label="Cassette player">
         <div class="player" id="player">
           <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span>
@@ -211,16 +164,9 @@
               <span id="sideA" class="active-side">SIDE A</span><span class="switch-track"><span class="switch-knob"></span></span><span id="sideB">SIDE B</span>
             </button>
           </div>
+          <p class="notice" id="notice" role="status" aria-live="polite"></p>
         </div>
-        <p class="notice" id="notice" role="status" aria-live="polite"></p>
       </section>
-
-      <section class="details" aria-label="Tracks on the current side">
-        <div class="details-head"><span class="section-label" id="tracklistHeading">THE TRACKLIST / SIDE A</span><span class="track-count" id="trackCount">01 — 07</span></div>
-        <ol class="track-list" id="trackList"></ol>
-      </section>
-    </div>
-    <footer class="footer"><span>MADE FOR THE MOMENT</span><span>GOOD MUSIC. GOOD MOOD. ☺</span></footer>
   </main>
   <audio id="audio" preload="metadata"></audio>
   <script>
@@ -285,22 +231,6 @@
         $("direction").setAttribute("aria-label", `Flip to Side ${side === "A" ? "B" : "A"}`);
         $("sideA").classList.toggle("active-side", side === "A");
         $("sideB").classList.toggle("active-side", side === "B");
-        $("tracklistHeading").textContent = `THE TRACKLIST / SIDE ${side}`;
-        $("trackCount").textContent = `${String(sides[side][0] + 1).padStart(2, "0")} — ${String(sides[side][1] + 1).padStart(2, "0")}`;
-        const list = $("trackList");
-        list.replaceChildren();
-        for (let i = sides[side][0]; i <= sides[side][1]; i++) {
-          const li = document.createElement("li");
-          const button = document.createElement("button");
-          button.type = "button";
-          button.setAttribute("aria-current", String(i === index));
-          const number = document.createElement("span");
-          number.className = "track-number"; number.textContent = String(i + 1).padStart(2, "0");
-          const name = document.createElement("span"); name.textContent = tracks[i].title;
-          button.append(number, name);
-          button.addEventListener("click", () => { clickSound(); selectTrack(i, !audio.paused); });
-          li.append(button); list.append(li);
-        }
         if ("mediaSession" in navigator && "MediaMetadata" in window) {
           navigator.mediaSession.metadata = new MediaMetadata({ title: tracks[index].title, artist: `Side ${side}`, album: title, artwork: [{ src: icon512, sizes: "512x512", type: "image/png" }] });
         }

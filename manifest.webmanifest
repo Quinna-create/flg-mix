@@ -4,7 +4,7 @@
   "description": "A little mixtape for getting unstuck.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#eae8df",
   "theme_color": "#d7d4ca",
   "icons": [
