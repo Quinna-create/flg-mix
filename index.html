@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d7d4ca">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Unstuck">
+  <meta name="description" content="A little mixtape for getting unstuck.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Unstuck in Time — The Mixtape</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #292b28;
+      --muted: #77786f;
+      --orange: #e85d37;
+      --mono: "DM Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--ink);
+      background: #eae8df;
+      background-image: radial-gradient(ellipse at 50% 2%, #f8f6ef 0, transparent 56%), repeating-linear-gradient(90deg, transparent 0 3px, #00000005 4px);
+      font-family: "DM Sans", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button { font: inherit; }
+    button:focus-visible { outline: 3px solid #e85d37; outline-offset: 4px; }
+    .page { width: min(100% - 32px, 1050px); margin: 0 auto; padding: 26px 0 34px; }
+    .masthead, .footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .masthead { padding-bottom: 24px; border-bottom: 1px solid #c8c8bc; }
+    .wordmark { font-weight: 700; font-size: 15px; letter-spacing: -.05em; }
+    .wordmark span { color: var(--orange); }
+    .edition, .eyebrow, .footer, .section-label {
+      font: 500 9px/1.4 var(--mono);
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .edition { color: #77776d; text-align: right; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 30px; }
+    .intro { max-width: 460px; }
+    .eyebrow { color: #a0523d; display: flex; align-items: center; gap: 9px; }
+    .eyebrow::before { content: ""; width: 23px; height: 2px; background: var(--orange); }
+    h1 { font-size: clamp(42px, 9vw, 74px); line-height: .96; letter-spacing: -.075em; margin: 17px 0 14px; font-weight: 600; }
+    h1 em { font-family: "Caveat", cursive; color: #b94f34; font-size: 1.12em; font-weight: 700; letter-spacing: -.035em; }
+    .intro p { max-width: 310px; color: #77776e; font-size: 13px; line-height: 1.65; margin: 0; }
+    .player-wrap { width: 100%; max-width: 510px; margin: 0 auto; }
+    .player {
+      position: relative; padding: 17px 17px 15px; border-radius: 12px 12px 18px 18px;
+      border: 1px solid #8e908a;
+      background: repeating-linear-gradient(0deg, #ffffff14 0 1px, #00000008 2px 3px), linear-gradient(110deg, #b8bab6 0%, #e1e2dd 21%, #b8bbb7 46%, #dedfda 74%, #aeb1ac 100%);
+      box-shadow: inset 0 2px 1px #fff9, inset 3px 0 5px #fff6, inset -3px -4px 5px #7775, 0 3px 0 #858783, 0 9px 0 #aaa9a1, 0 20px 30px #4e4b3b40;
+    }
+    .screw { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg,#777,#e9e9e4); border: 1px solid #8d8e88; box-shadow: 0 1px #fff9; }
+    .screw::after { content: ""; position: absolute; width: 6px; height: 1px; background: #777; top: 3px; left: 1px; transform: rotate(-40deg); }
+    .screw.tl { top: 9px; left: 9px; } .screw.tr { top: 9px; right: 9px; }
+    .screw.bl { bottom: 9px; left: 9px; } .screw.br { bottom: 9px; right: 9px; }
+    .deck-head { display: flex; justify-content: space-between; align-items: flex-start; margin: 4px 8px 13px; }
+    .brand { font-family: Georgia, serif; font-weight: 900; font-size: 22px; letter-spacing: -.08em; line-height: 1; text-shadow: 0 1px #fff9; }
+    .brand-sub { margin-top: 5px; font: 500 7px var(--mono); letter-spacing: .16em; }
+    .badge { background: #d85133; color: #fff7eb; padding: 5px 7px; font: 500 8px var(--mono); letter-spacing: .09em; box-shadow: 0 1px 2px #5557, inset 0 1px #fff5; }
+    .window {
+      position: relative; overflow: hidden; border-radius: 7px; padding: 13px;
+      border: 4px solid #777c79;
+      background: linear-gradient(140deg, #343a39, #161a1a);
+      box-shadow: inset 0 3px 9px #000b, 0 1px #fff8, 0 -1px #5e625e;
+    }
+    .window::after { content: ""; pointer-events: none; position: absolute; inset: 0; background: linear-gradient(122deg, #ffffff17, transparent 27%, transparent 55%, #ffffff12 56%, transparent 72%); }
+    .cassette {
+      position: relative; overflow: hidden; aspect-ratio: 1.62; border: 1px solid #161918; border-radius: 5px;
+      background: repeating-linear-gradient(90deg, transparent 0 4px, #ffffff04 5px), linear-gradient(135deg, #5c625e, #2d3230 45%, #484c49);
+      box-shadow: inset 0 1px 3px #ffffff42, 0 3px 10px #000b;
+      transform-style: preserve-3d;
+    }
+    .cassette.flip { animation: flip .55s ease-in-out; }
+    @keyframes flip { 0%,100% { transform: perspective(800px) rotateY(0); } 50% { transform: perspective(800px) rotateY(90deg); filter: brightness(.7); } }
+    .cassette-label {
+      position: absolute; left: 6%; right: 6%; top: 8%; height: 34%; padding: 5px 8px;
+      background: repeating-linear-gradient(0deg, #f3f0e2 0 12px, #cfdbd6 13px, #f3f0e2 14px);
+      border: 1px solid #c6c2b3; box-shadow: 0 1px 2px #0008;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .handwriting { font: 700 clamp(15px, 4vw, 23px)/.95 "Caveat", cursive; color: #30425a; transform: rotate(-1deg); flex: 1; }
+    .side-stamp { align-self: flex-start; flex: none; border: 1px solid #c3573f; color: #ba503a; padding: 3px; font: 500 clamp(7px, 1.7vw, 9px) var(--mono); white-space: nowrap; }
+    .tape-well {
+      position: absolute; left: 10%; right: 10%; top: 48%; height: 36%; border-radius: 5px;
+      background: linear-gradient(#101312, #272c29 48%, #111312);
+      border: 2px solid #6c716a; box-shadow: inset 0 2px 6px #000, 0 1px #ffffff35;
+      display: flex; align-items: center; justify-content: space-around;
+    }
+    .tape-line { position: absolute; left: 24%; right: 24%; height: 48%; background: #483c32; border-top: 2px solid #746053; border-bottom: 2px solid #151615; }
+    .reel {
+      position: relative; height: 83%; aspect-ratio: 1; border-radius: 50%;
+      background: repeating-conic-gradient(#dbd8c8 0deg 12deg, #363b37 12deg 24deg);
+      border: 3px solid #b2b2a5; box-shadow: 0 0 0 4px #272a26, 0 0 0 6px #121512, inset 0 0 0 5px #d5d3c4;
+      animation: spin 2.4s linear infinite paused;
+    }
+    .playing .reel { animation-play-state: running; }
+    .reel::after { content: ""; position: absolute; inset: 27%; border-radius: 50%; background: #252a27; border: 3px solid #e0dfd2; box-shadow: 0 0 0 3px #4d524d; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .cassette-bottom { position: absolute; left: 24%; right: 24%; bottom: -1px; height: 10%; border: 1px solid #171a18; background: #656a64; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
+    .tiny-screw { position: absolute; bottom: 7%; color: #aeb0a4; font: 9px monospace; } .tiny-screw.left { left: 5%; } .tiny-screw.right { right: 5%; }
+    .window-caption { display: flex; justify-content: space-between; color: #333833; margin: 8px 3px 0; font: 500 7px var(--mono); letter-spacing: .12em; }
+    .status-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 17px 3px 12px; }
+    .status-label { color: #555b56; font: 500 8px var(--mono); letter-spacing: .14em; }
+    .now { margin-top: 5px; font: 500 12px var(--mono); letter-spacing: .02em; }
+    .indicator { display: flex; align-items: center; gap: 6px; color: #555b56; font: 500 8px var(--mono); letter-spacing: .12em; white-space: nowrap; }
+    .light { width: 7px; height: 7px; border-radius: 50%; background: #8c4a39; box-shadow: inset 0 1px 2px #4e2921; }
+    .playing .light { background: #ff7248; box-shadow: 0 0 7px #ed5b33, inset 0 1px #ffd0b5; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 5px; padding: 5px; background: #858983; border-radius: 5px; box-shadow: inset 0 2px 4px #4448, 0 1px #fff8; }
+    .key {
+      min-width: 0; min-height: 57px; padding: 7px 2px 6px; border: 1px solid #777b76; border-radius: 2px 2px 4px 4px; cursor: pointer;
+      color: #303632; background: linear-gradient(#e1e2db, #bfc2bb 67%, #9da19a);
+      box-shadow: inset 0 2px #fff9, 0 4px 0 #666b65, 0 5px 3px #3338;
+      transition: transform .08s, box-shadow .08s;
+    }
+    .key:active, .key.pressed { transform: translateY(3px); box-shadow: inset 0 2px 4px #5557, 0 1px 0 #666b65; }
+    .key .symbol { display: block; font-size: 14px; line-height: 1; }
+    .key .key-label { display: block; margin-top: 8px; font: 500 8px var(--mono); letter-spacing: .1em; }
+    .direction { margin: 16px 3px 3px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .direction-title { font: 500 8px var(--mono); letter-spacing: .13em; }
+    .direction-title small { display: block; color: #5e645d; font: 400 7px var(--mono); margin-top: 4px; letter-spacing: .05em; }
+    .dir-button { display: flex; align-items: center; gap: 8px; border: 0; padding: 4px; background: transparent; cursor: pointer; color: #666b64; font: 500 8px var(--mono); letter-spacing: .06em; }
+    .dir-button .active-side { color: #b23f26; font-weight: bold; }
+    .switch-track { display: block; width: 53px; height: 20px; padding: 2px; border-radius: 10px; background: #555b55; box-shadow: inset 0 2px 3px #222a, 0 1px #fff9; }
+    .switch-knob { display: block; width: 25px; height: 16px; border-radius: 8px; background: repeating-linear-gradient(90deg, #a4a8a0 0 1px, #d6d9d2 2px 3px); box-shadow: 0 1px 3px #222b; transition: transform .2s ease; }
+    .dir-button[data-side="B"] .switch-knob { transform: translateX(24px); }
+    .notice { min-height: 18px; margin: 16px 3px 0; font: 400 10px/1.5 var(--mono); color: #8b4b3a; }
+    .details { border-top: 1px solid #c8c8bc; padding-top: 18px; }
+    .details-head { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; }
+    .section-label { color: #76766d; }
+    .track-count { font: 400 10px var(--mono); color: #99998e; }
+    .track-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+    .track-list li { border-bottom: 1px solid #d5d5cb; min-width: 0; }
+    .track-list button { width: 100%; padding: 11px 0; border: 0; text-align: left; background: transparent; color: #77786f; cursor: pointer; display: flex; gap: 9px; align-items: center; font-size: 11px; }
+    .track-list button[aria-current="true"] { color: #b54d33; font-weight: 700; }
+    .track-number { font: 400 9px var(--mono); color: #a09f93; }
+    .track-list button[aria-current="true"] .track-number { color: #b54d33; }
+    .footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #c8c8bc; color: #929287; }
+    .footer span:last-child { text-align: right; }
+    @media (min-width: 760px) {
+      .page { padding-top: 35px; }
+      .layout { grid-template-columns: minmax(210px, .75fr) minmax(380px, 1.25fr); gap: 40px 65px; align-items: center; padding-top: 65px; }
+      .intro { align-self: start; padding-top: 25px; }
+      .player-wrap { grid-column: 2; grid-row: 1 / span 2; }
+      .details { grid-column: 1; align-self: start; }
+      .handwriting { font-size: 23px; }
+      .footer { margin-top: 70px; }
+    }
+    @media (max-width: 360px) {
+      .page { width: min(100% - 22px, 1050px); }
+      .player { padding: 15px 12px 14px; }
+      .window { padding: 9px; }
+      .handwriting { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cassette.flip { animation-duration: .01ms; } .switch-knob { transition: none; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div class="wordmark">THE GOOD <span>●</span> STUFF</div>
+      <div class="edition">A little something for you<br>VOL. 01 / 15 TRACKS</div>
+    </header>
+    <div class="layout">
+      <section class="intro">
+        <div class="eyebrow">A mixtape, just for you</div>
+        <h1>Press play.<br>Get <em>unstuck.</em></h1>
+        <p>A little collection of songs for the in-between moments. Put your headphones on, turn it up, and stay awhile.</p>
+      </section>
+
+      <section class="player-wrap" aria-label="Cassette player">
+        <div class="player" id="player">
+          <span class="screw tl" aria-hidden="true"></span><span class="screw tr" aria-hidden="true"></span>
+          <span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
+          <div class="deck-head">
+            <div><div class="brand">WALKMAN</div><div class="brand-sub">STEREO CASSETTE PLAYER</div></div>
+            <div class="badge">STEREO / 01</div>
+          </div>
+          <div class="window" aria-label="Cassette tape">
+            <div class="cassette" id="cassette">
+              <div class="cassette-label"><span class="handwriting">Unstuck in Time: Songs for the FLG to be Happy by</span><span class="side-stamp" id="sideStamp">SIDE A</span></div>
+              <div class="tape-well"><div class="tape-line"></div><div class="reel"></div><div class="reel"></div></div>
+              <span class="tiny-screw left">✳</span><span class="tiny-screw right">✳</span><div class="cassette-bottom"></div>
+            </div>
+          </div>
+          <div class="window-caption"><span>MANUAL REVERSE</span><span>STEREO SOUND SYSTEM</span></div>
+          <div class="status-row">
+            <div><div class="status-label">NOW PLAYING</div><div class="now" id="nowPlaying">SIDE A &nbsp;/&nbsp; TRACK 01</div></div>
+            <div class="indicator"><span class="light"></span><span id="status">STOPPED</span></div>
+          </div>
+          <div class="controls" aria-label="Playback controls">
+            <button class="key" id="rew" type="button" aria-label="Previous track"><span class="symbol">◀◀</span><span class="key-label">REW</span></button>
+            <button class="key" id="play" type="button" aria-label="Play" aria-pressed="false"><span class="symbol">▶</span><span class="key-label">PLAY</span></button>
+            <button class="key" id="stop" type="button" aria-label="Stop"><span class="symbol">■</span><span class="key-label">STOP</span></button>
+            <button class="key" id="ff" type="button" aria-label="Next track"><span class="symbol">▶▶</span><span class="key-label">FF</span></button>
+          </div>
+          <div class="direction">
+            <div class="direction-title">DIR <small>FLIP THE TAPE</small></div>
+            <button class="dir-button" id="direction" type="button" data-side="A" aria-label="Flip to Side B">
+              <span id="sideA" class="active-side">SIDE A</span><span class="switch-track"><span class="switch-knob"></span></span><span id="sideB">SIDE B</span>
+            </button>
+          </div>
+        </div>
+        <p class="notice" id="notice" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="details" aria-label="Tracks on the current side">
+        <div class="details-head"><span class="section-label" id="tracklistHeading">THE TRACKLIST / SIDE A</span><span class="track-count" id="trackCount">01 — 07</span></div>
+        <ol class="track-list" id="trackList"></ol>
+      </section>
+    </div>
+    <footer class="footer"><span>MADE FOR THE MOMENT</span><span>GOOD MUSIC. GOOD MOOD. ☺</span></footer>
+  </main>
+  <audio id="audio" preload="metadata"></audio>
+  <script>
+    (() => {
+      "use strict";
+      const title = "Unstuck in Time: Songs for the FLG to be Happy by";
+      const tracks = [
+        { title: "Birdhouse in Your Soul", file: "track01.mp3" },
+        { title: "The 59th Street Bridge Song", file: "track02.mp3" },
+        { title: "Bright Whites", file: "track03.mp3" },
+        { title: "Last Thoughts on Woody Guthrie", file: "track04.mp3" },
+        { title: "Changes", file: "track05.mp3" },
+        { title: "Timewarp", file: "track06.mp3" },
+        { title: "Here Comes the Sun", file: "track07.mp3" },
+        { title: "It's the End of the World as We Know It", file: "track08.mp3" },
+        { title: "Bridge Over Troubled Water", file: "track09.mp3" },
+        { title: "Through the Woods", file: "track10.mp3" },
+        { title: "Song for the Asking", file: "track11.mp3" },
+        { title: "Baby You're a Rich Man", file: "track12.mp3" },
+        { title: "Both Sides Now", file: "track13.mp3" },
+        { title: "Brown Eyed Girl", file: "track14.mp3" },
+        { title: "Forever Young", file: "track15.mp3" }
+      ];
+      const sides = { A: [0, 6], B: [7, 14] };
+      const $ = id => document.getElementById(id);
+      const audio = $("audio");
+      let side = "A";
+      let index = 0;
+      let audioContext;
+      let playRequest = 0;
+
+      // An inline manifest keeps the player portable as a single file.
+      function makeIcon(size) {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#d3d4cd"; ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = "#343a36"; ctx.fillRect(size * .12, size * .2, size * .76, size * .6);
+        ctx.fillStyle = "#f4f0e2"; ctx.fillRect(size * .19, size * .27, size * .62, size * .16);
+        ctx.fillStyle = "#df5c39"; ctx.fillRect(size * .19, size * .27, size * .13, size * .16);
+        ctx.fillStyle = "#deded2";
+        for (const x of [.34, .66]) {
+          ctx.beginPath(); ctx.arc(size * x, size * .59, size * .105, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#343a36"; ctx.beginPath(); ctx.arc(size * x, size * .59, size * .042, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#deded2";
+        }
+        return canvas.toDataURL("image/png");
+      }
+      const icon192 = makeIcon(192);
+      const icon512 = makeIcon(512);
+      const iconLink = document.createElement("link");
+      iconLink.rel = "apple-touch-icon"; iconLink.href = icon192; document.head.append(iconLink);
+      const manifest = {
+        name: title, short_name: "Unstuck", description: "A little mixtape for getting unstuck.",
+        start_url: new URL(".", location.href).href, scope: new URL(".", location.href).href,
+        display: "standalone", background_color: "#eae8df", theme_color: "#d7d4ca",
+        icons: [{ src: icon192, sizes: "192x192", type: "image/png" }, { src: icon512, sizes: "512x512", type: "image/png" }]
+      };
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
+      document.head.append(manifestLink);
+
+      function clickSound(flip = false) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        try {
+          audioContext ||= new AudioContext();
+          if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
+          const duration = flip ? .16 : .055;
+          const buffer = audioContext.createBuffer(1, audioContext.sampleRate * duration, audioContext.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < data.length; i++) {
+            const t = i / audioContext.sampleRate;
+            const envelope = Math.exp(-t * 65) + (flip && t > .085 ? .55 * Math.exp(-(t - .085) * 55) : 0);
+            data[i] = (Math.random() * 2 - 1) * envelope;
+          }
+          const source = audioContext.createBufferSource();
+          const filter = audioContext.createBiquadFilter();
+          const gain = audioContext.createGain();
+          source.buffer = buffer; filter.type = "lowpass"; filter.frequency.value = 1800; gain.gain.value = .2;
+          source.connect(filter); filter.connect(gain); gain.connect(audioContext.destination); source.start();
+        } catch (error) {
+          console.warn("Mechanical sound unavailable:", error);
+        }
+      }
+
+      function render() {
+        $("sideStamp").textContent = `SIDE ${side}`;
+        $("nowPlaying").textContent = `SIDE ${side}  /  ${tracks[index].title.toUpperCase()}`;
+        $("direction").dataset.side = side;
+        $("direction").setAttribute("aria-label", `Flip to Side ${side === "A" ? "B" : "A"}`);
+        $("sideA").classList.toggle("active-side", side === "A");
+        $("sideB").classList.toggle("active-side", side === "B");
+        $("tracklistHeading").textContent = `THE TRACKLIST / SIDE ${side}`;
+        $("trackCount").textContent = `${String(sides[side][0] + 1).padStart(2, "0")} — ${String(sides[side][1] + 1).padStart(2, "0")}`;
+        const list = $("trackList");
+        list.replaceChildren();
+        for (let i = sides[side][0]; i <= sides[side][1]; i++) {
+          const li = document.createElement("li");
+          const button = document.createElement("button");
+          button.type = "button";
+          button.setAttribute("aria-current", String(i === index));
+          const number = document.createElement("span");
+          number.className = "track-number"; number.textContent = String(i + 1).padStart(2, "0");
+          const name = document.createElement("span"); name.textContent = tracks[i].title;
+          button.append(number, name);
+          button.addEventListener("click", () => { clickSound(); selectTrack(i, !audio.paused); });
+          li.append(button); list.append(li);
+        }
+        if ("mediaSession" in navigator && "MediaMetadata" in window) {
+          navigator.mediaSession.metadata = new MediaMetadata({ title: tracks[index].title, artist: `Side ${side}`, album: title, artwork: [{ src: icon512, sizes: "512x512", type: "image/png" }] });
+        }
+      }
+      function setPlaying(playing) {
+        $("player").classList.toggle("playing", playing);
+        $("play").classList.toggle("pressed", playing);
+        $("play").setAttribute("aria-pressed", String(playing));
+        $("status").textContent = playing ? "PLAYING" : "STOPPED";
+        if ("mediaSession" in navigator) navigator.mediaSession.playbackState = playing ? "playing" : "paused";
+      }
+      function loadTrack() {
+        audio.src = tracks[index].file;
+        audio.load();
+        render();
+      }
+      async function play() {
+        const request = ++playRequest;
+        $("notice").textContent = "";
+        try {
+          await audio.play();
+        } catch (error) {
+          if (request !== playRequest) return;
+          setPlaying(false);
+          $("notice").textContent = `Could not play ${tracks[index].file}. Make sure the MP3 is next to index.html and try again.`;
+          console.warn("Playback failed:", error);
+        }
+      }
+      function stop() {
+        playRequest++;
+        audio.pause();
+        if (Number.isFinite(audio.duration)) audio.currentTime = 0;
+        setPlaying(false);
+      }
+      function selectTrack(next, resume) {
+        playRequest++;
+        audio.pause();
+        setPlaying(false);
+        index = next;
+        $("notice").textContent = "";
+        loadTrack();
+        if (resume) play();
+      }
+      function skip(delta) {
+        const next = index + delta;
+        if (next < sides[side][0] || next > sides[side][1]) {
+          $("notice").textContent = delta > 0 ? `End of Side ${side}. Flip the tape to continue.` : `Beginning of Side ${side}.`;
+          return;
+        }
+        selectTrack(next, !audio.paused);
+      }
+      function flip() {
+        stop();
+        side = side === "A" ? "B" : "A";
+        index = sides[side][0];
+        $("notice").textContent = `Side ${side} is ready. Press play.`;
+        loadTrack();
+        const cassette = $("cassette");
+        cassette.classList.remove("flip");
+        void cassette.offsetWidth;
+        cassette.classList.add("flip");
+      }
+      $("play").addEventListener("click", () => { clickSound(); play(); });
+      $("stop").addEventListener("click", () => { clickSound(); stop(); $("notice").textContent = ""; });
+      $("rew").addEventListener("click", () => { clickSound(); skip(-1); });
+      $("ff").addEventListener("click", () => { clickSound(); skip(1); });
+      $("direction").addEventListener("click", () => { clickSound(true); flip(); });
+      audio.addEventListener("playing", () => setPlaying(true));
+      audio.addEventListener("pause", () => setPlaying(false));
+      audio.addEventListener("ended", () => {
+        if (index < sides[side][1]) selectTrack(index + 1, true);
+        else {
+          setPlaying(false);
+          $("notice").textContent = `End of Side ${side}. Flip the tape to continue.`;
+        }
+      });
+      audio.addEventListener("error", () => {
+        setPlaying(false);
+        $("notice").textContent = `Could not load ${tracks[index].file}. Put the MP3 next to index.html.`;
+      });
+      if ("mediaSession" in navigator) {
+        const actions = {
+          play: () => play(),
+          pause: () => { playRequest++; audio.pause(); },
+          stop: () => stop(),
+          previoustrack: () => skip(-1),
+          nexttrack: () => skip(1)
+        };
+        for (const [action, handler] of Object.entries(actions)) {
+          try { navigator.mediaSession.setActionHandler(action, handler); } catch (error) { console.warn(`Media action ${action} unavailable:`, error); }
+        }
+      }
+      loadTrack();
+    })();
+  </script>
+</body>
+</html>
