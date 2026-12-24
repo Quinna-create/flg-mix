@@ -97,12 +97,6 @@
     .cassette-bottom { position: absolute; left: 24%; right: 24%; bottom: -1px; height: 10%; border: 1px solid #171a18; background: #656a64; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
     .tiny-screw { position: absolute; bottom: 7%; color: #aeb0a4; font: 9px monospace; } .tiny-screw.left { left: 5%; } .tiny-screw.right { right: 5%; }
     .window-caption { display: flex; justify-content: space-between; color: #333833; margin: 8px 3px 0; font: 500 7px var(--mono); letter-spacing: .12em; }
-    .status-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 17px 3px 12px; }
-    .status-label { color: #555b56; font: 500 8px var(--mono); letter-spacing: .14em; }
-    .now { margin-top: 5px; font: 500 12px var(--mono); letter-spacing: .02em; }
-    .indicator { display: flex; align-items: center; gap: 6px; color: #555b56; font: 500 8px var(--mono); letter-spacing: .12em; white-space: nowrap; }
-    .light { width: 7px; height: 7px; border-radius: 50%; background: #8c4a39; box-shadow: inset 0 1px 2px #4e2921; }
-    .playing .light { background: #ff7248; box-shadow: 0 0 7px #ed5b33, inset 0 1px #ffd0b5; }
     .controls { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 5px; padding: 5px; background: #858983; border-radius: 5px; box-shadow: inset 0 2px 4px #4448, 0 1px #fff8; }
     .key {
       min-width: 0; min-height: 57px; padding: 7px 2px 6px; border: 1px solid #777b76; border-radius: 2px 2px 4px 4px; cursor: pointer;
@@ -123,6 +117,30 @@
     .dir-button[data-side="B"] .switch-knob { transform: translateX(24px); }
     .notice { margin: 10px 3px 0; font: 400 10px/1.5 var(--mono); color: #713e30; }
     .notice:empty { display: none; }
+    @media (orientation: landscape) {
+      .player-wrap { width: 100%; }
+      .player {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, min(58%, calc(162dvh - 255px))) minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto auto;
+        gap: 6px clamp(6px, 2vw, 22px);
+        min-height: 100vh; min-height: 100dvh;
+        padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      }
+      .deck-head { grid-column: 1 / -1; margin: 0; align-items: center; }
+      .brand { font-size: 19px; }
+      .brand-sub { margin-top: 2px; }
+      .window { grid-column: 2; grid-row: 2; align-self: center; padding: 8px; }
+      .handwriting { font-size: clamp(13px, 3.8vh, 20px); }
+      .window-caption { display: none; }
+      .controls { grid-column: 2; grid-row: 3; }
+      .key { min-height: 44px; padding: 4px 2px; }
+      .key .key-label { margin-top: 4px; }
+      .direction { grid-column: 3; grid-row: 2; align-self: center; flex-direction: column; align-items: center; margin: 0; }
+      .direction-title { text-align: center; }
+      .dir-button { justify-content: center; flex-wrap: wrap; }
+      .notice { grid-column: 1 / -1; grid-row: 4; margin: 0; text-align: center; }
+    }
     @media (max-width: 360px) {
       .window { padding: 9px; }
       .handwriting { font-size: 15px; }
@@ -148,10 +166,6 @@
             </div>
           </div>
           <div class="window-caption"><span>MANUAL REVERSE</span><span>STEREO SOUND SYSTEM</span></div>
-          <div class="status-row">
-            <div><div class="status-label">NOW PLAYING</div><div class="now" id="nowPlaying">SIDE A &nbsp;/&nbsp; TRACK 01</div></div>
-            <div class="indicator"><span class="light"></span><span id="status">STOPPED</span></div>
-          </div>
           <div class="controls" aria-label="Playback controls">
             <button class="key" id="rew" type="button" aria-label="Previous track"><span class="symbol">◀◀</span><span class="key-label">REW</span></button>
             <button class="key" id="play" type="button" aria-label="Play" aria-pressed="false"><span class="symbol">▶</span><span class="key-label">PLAY</span></button>
@@ -226,7 +240,6 @@
 
       function render() {
         $("sideStamp").textContent = `SIDE ${side}`;
-        $("nowPlaying").textContent = `SIDE ${side}  /  ${tracks[index].title.toUpperCase()}`;
         $("direction").dataset.side = side;
         $("direction").setAttribute("aria-label", `Flip to Side ${side === "A" ? "B" : "A"}`);
         $("sideA").classList.toggle("active-side", side === "A");
@@ -239,7 +252,6 @@
         $("player").classList.toggle("playing", playing);
         $("play").classList.toggle("pressed", playing);
         $("play").setAttribute("aria-pressed", String(playing));
-        $("status").textContent = playing ? "PLAYING" : "STOPPED";
         if ("mediaSession" in navigator) navigator.mediaSession.playbackState = playing ? "playing" : "paused";
       }
       function loadTrack() {
