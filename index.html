@@ -13,9 +13,16 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>Unstuck in Time — The Mixtape</title>
   <style>
+    @font-face {
+      font-family: "Caveat";
+      src: url("caveat.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
     :root {
       color-scheme: light;
       --ink: #292b28;
@@ -120,18 +127,21 @@
     @media (orientation: landscape) {
       .player-wrap { width: 100%; }
       .player {
+        --landscape-columns: minmax(0, 1fr) minmax(0, min(72%, calc(162dvh - 165px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)))) minmax(0, 1fr);
+        --landscape-gap: clamp(6px, 2vw, 22px);
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, min(72%, calc(162dvh - 165px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)))) minmax(0, 1fr);
+        grid-template-columns: var(--landscape-columns);
         grid-template-rows: 1fr auto;
-        gap: 6px clamp(6px, 2vw, 22px);
+        gap: 6px var(--landscape-gap);
         min-height: 100vh; min-height: 100dvh;
         padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
       }
-      .deck-head { position: absolute; top: max(10px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); margin: 0; align-items: center; pointer-events: none; }
-      .brand { font-size: 16px; }
-      .brand-sub { margin-top: 2px; font-size: 6px; }
+      .deck-head { position: absolute; top: max(10px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); display: grid; grid-template-columns: var(--landscape-columns); column-gap: var(--landscape-gap); margin: 0; align-items: start; pointer-events: none; }
+      .brand { font-size: clamp(9px, 2vw, 16px); }
+      .brand-sub { margin-top: 2px; font-size: 7px; line-height: 1.2; letter-spacing: .06em; }
+      .badge { grid-column: 3; justify-self: end; }
       .window { grid-column: 2; grid-row: 1; align-self: center; padding: 8px; }
-      .handwriting { font-size: clamp(13px, 3.8vh, 20px); }
+      .handwriting { font-size: clamp(16px, 5vh, 22px); }
       .window-caption { display: none; }
       .controls { grid-column: 2; grid-row: 2; }
       .key { min-height: 44px; padding: 4px 2px; }
@@ -144,10 +154,6 @@
     @media (max-width: 360px) {
       .window { padding: 9px; }
       .handwriting { font-size: 15px; }
-    }
-    @media (orientation: landscape) and (max-width: 680px) {
-      .brand { font-size: 14px; }
-      .brand-sub { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { .cassette.flip { animation-duration: .01ms; } .switch-knob { transition: none; } }
   </style>
