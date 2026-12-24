@@ -8,6 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Unstuck">
   <meta name="description" content="A little mixtape for getting unstuck.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -249,37 +252,7 @@
       let audioContext;
       let playRequest = 0;
 
-      // An inline manifest keeps the player portable as a single file.
-      function makeIcon(size) {
-        const canvas = document.createElement("canvas");
-        canvas.width = canvas.height = size;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#d3d4cd"; ctx.fillRect(0, 0, size, size);
-        ctx.fillStyle = "#343a36"; ctx.fillRect(size * .12, size * .2, size * .76, size * .6);
-        ctx.fillStyle = "#f4f0e2"; ctx.fillRect(size * .19, size * .27, size * .62, size * .16);
-        ctx.fillStyle = "#df5c39"; ctx.fillRect(size * .19, size * .27, size * .13, size * .16);
-        ctx.fillStyle = "#deded2";
-        for (const x of [.34, .66]) {
-          ctx.beginPath(); ctx.arc(size * x, size * .59, size * .105, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#343a36"; ctx.beginPath(); ctx.arc(size * x, size * .59, size * .042, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = "#deded2";
-        }
-        return canvas.toDataURL("image/png");
-      }
-      const icon192 = makeIcon(192);
-      const icon512 = makeIcon(512);
-      const iconLink = document.createElement("link");
-      iconLink.rel = "apple-touch-icon"; iconLink.href = icon192; document.head.append(iconLink);
-      const manifest = {
-        name: title, short_name: "Unstuck", description: "A little mixtape for getting unstuck.",
-        start_url: new URL(".", location.href).href, scope: new URL(".", location.href).href,
-        display: "standalone", background_color: "#eae8df", theme_color: "#d7d4ca",
-        icons: [{ src: icon192, sizes: "192x192", type: "image/png" }, { src: icon512, sizes: "512x512", type: "image/png" }]
-      };
-      const manifestLink = document.createElement("link");
-      manifestLink.rel = "manifest";
-      manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
-      document.head.append(manifestLink);
+      const icon512 = new URL("icon-512.png", location.href).href;
 
       function clickSound(flip = false) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
