@@ -121,29 +121,33 @@
       .player-wrap { width: 100%; }
       .player {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, min(58%, calc(162dvh - 255px))) minmax(0, 1fr);
-        grid-template-rows: auto 1fr auto auto;
+        grid-template-columns: minmax(0, 1fr) minmax(0, min(72%, calc(162dvh - 165px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)))) minmax(0, 1fr);
+        grid-template-rows: 1fr auto;
         gap: 6px clamp(6px, 2vw, 22px);
         min-height: 100vh; min-height: 100dvh;
         padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
       }
-      .deck-head { grid-column: 1 / -1; margin: 0; align-items: center; }
-      .brand { font-size: 19px; }
-      .brand-sub { margin-top: 2px; }
-      .window { grid-column: 2; grid-row: 2; align-self: center; padding: 8px; }
+      .deck-head { position: absolute; top: max(10px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); margin: 0; align-items: center; pointer-events: none; }
+      .brand { font-size: 16px; }
+      .brand-sub { margin-top: 2px; font-size: 6px; }
+      .window { grid-column: 2; grid-row: 1; align-self: center; padding: 8px; }
       .handwriting { font-size: clamp(13px, 3.8vh, 20px); }
       .window-caption { display: none; }
-      .controls { grid-column: 2; grid-row: 3; }
+      .controls { grid-column: 2; grid-row: 2; }
       .key { min-height: 44px; padding: 4px 2px; }
       .key .key-label { margin-top: 4px; }
-      .direction { grid-column: 3; grid-row: 2; align-self: center; flex-direction: column; align-items: center; margin: 0; }
+      .direction { grid-column: 3; grid-row: 1; align-self: center; flex-direction: column; align-items: center; margin: 0; }
       .direction-title { text-align: center; }
-      .dir-button { justify-content: center; flex-wrap: wrap; }
-      .notice { grid-column: 1 / -1; grid-row: 4; margin: 0; text-align: center; }
+      .dir-button { justify-content: center; flex-wrap: wrap; gap: 4px; }
+      .notice { grid-column: 1; grid-row: 1; align-self: center; margin: 0; text-align: center; overflow-wrap: anywhere; }
     }
     @media (max-width: 360px) {
       .window { padding: 9px; }
       .handwriting { font-size: 15px; }
+    }
+    @media (orientation: landscape) and (max-width: 680px) {
+      .brand { font-size: 14px; }
+      .brand-sub { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { .cassette.flip { animation-duration: .01ms; } .switch-knob { transition: none; } }
   </style>
