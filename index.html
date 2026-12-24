@@ -61,7 +61,6 @@
     .deck-head { display: flex; justify-content: space-between; align-items: flex-start; margin: 4px 8px 13px; }
     .brand { font-family: Georgia, serif; font-weight: 900; font-size: 22px; letter-spacing: -.08em; line-height: 1; text-shadow: 0 1px #fff9; }
     .brand-sub { margin-top: 5px; font: 500 7px var(--mono); letter-spacing: .16em; }
-    .badge { background: #d85133; color: #fff7eb; padding: 5px 7px; font: 500 8px var(--mono); letter-spacing: .09em; box-shadow: 0 1px 2px #5557, inset 0 1px #fff5; }
     .window {
       position: relative; overflow: hidden; border-radius: 7px; padding: 13px;
       border: 4px solid #777c79;
@@ -136,10 +135,9 @@
         min-height: 100vh; min-height: 100dvh;
         padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
       }
-      .deck-head { position: absolute; top: max(10px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); display: grid; grid-template-columns: var(--landscape-columns); column-gap: var(--landscape-gap); margin: 0; align-items: start; pointer-events: none; }
+      .deck-head { position: absolute; top: max(24px, calc(env(safe-area-inset-top) + 14px)); left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); display: grid; grid-template-columns: var(--landscape-columns); column-gap: var(--landscape-gap); margin: 0; align-items: start; pointer-events: none; }
       .brand { font-size: clamp(9px, 2vw, 16px); }
       .brand-sub { margin-top: 2px; font-size: 7px; line-height: 1.2; letter-spacing: .06em; }
-      .badge { grid-column: 3; justify-self: end; }
       .window { grid-column: 2; grid-row: 1; align-self: center; padding: 8px; }
       .handwriting { font-size: clamp(16px, 5vh, 22px); }
       .window-caption { display: none; }
@@ -166,7 +164,6 @@
           <span class="screw bl" aria-hidden="true"></span><span class="screw br" aria-hidden="true"></span>
           <div class="deck-head">
             <div><div class="brand">WALKMAN</div><div class="brand-sub">STEREO CASSETTE PLAYER</div></div>
-            <div class="badge">STEREO / 01</div>
           </div>
           <div class="window" aria-label="Cassette tape">
             <div class="cassette" id="cassette">
@@ -221,8 +218,23 @@
       let index = 0;
       let audioContext;
       let playRequest = 0;
+      let orientationLocked = false;
+      let orientationLockPending = false;
 
       const icon512 = new URL("icon-512.png", location.href).href;
+
+      function lockLandscape() {
+        const installed = matchMedia("(display-mode: fullscreen)").matches ||
+          matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+        if (!installed || !screen.orientation?.lock || orientationLocked || orientationLockPending) return;
+        orientationLockPending = true;
+        screen.orientation.lock("landscape")
+          .then(() => { orientationLocked = true; })
+          .catch(error => { console.warn("Landscape lock unavailable:", error); })
+          .finally(() => { orientationLockPending = false; });
+      }
+      lockLandscape();
+      document.addEventListener("click", lockLandscape, { capture: true });
 
       function clickSound(flip = false) {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -308,7 +320,7 @@
         stop();
         side = side === "A" ? "B" : "A";
         index = sides[side][0];
-        $("notice").textContent = `Side ${side} is ready. Press play.`;
+        $("notice").textContent = "";
         loadTrack();
         const cassette = $("cassette");
         cassette.classList.remove("flip");
